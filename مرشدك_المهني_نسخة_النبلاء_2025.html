@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مرشدك المهني — شركة مدارس النبلاء الأهلية</title>
+  <meta name="description" content="استبيان هولاند + المواهب مع توصيات تفصيلية وتقرير PDF/طباعة، تحت إشراف د. عبدالغني النقيب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root{--brand:#8C2D3E;--brand-soft:#F9EBEE;--accent:#DDB979}
+    body{font-family:'Cairo',sans-serif;background:#FDFBFC;color:#333}
+    .fade-in{animation:fadein .25s ease}
+    @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .quiz-option input:checked+label{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .kbd{border:1px solid #e5e7eb;border-bottom-width:2px;border-radius:.5rem;padding:.125rem .5rem;background:#fff;font-weight:700}
+    .btn{transition:transform .06s ease}
+    .btn:active{transform:translateY(1px)}
+    @media print{#site-actions,#nav,#start-screen{display:none!important}}
+  </style>
+</head>
+<body class="bg-[#FDFBFC]">
+  <!-- NAV -->
+  <nav id="nav" class="bg-white/90 backdrop-blur sticky top-0 z-40 border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <img src="/mnt/data/شعار النبلاء.jpg" alt="شعار شركة مدارس النبلاء الأهلية" class="w-10 h-10 rounded-full object-contain bg-white border"/>
+      <strong class="text-[var(--brand)] text-lg">شركة مدارس النبلاء الأهلية</strong>
+      <span class="ms-auto text-sm text-gray-600">تحت إشراف المرشد المهني: <b>د. عبدالغني النقيب</b></span>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 md:px-6 py-8">
+    <!-- HEADER -->
+    <header class="text-center mb-8 fade-in">
+      <img src="/mnt/data/شعار النبلاء.jpg" alt="شعار شركة مدارس النبلاء الأهلية" class="h-16 mx-auto mb-3"/>
+      <h1 class="text-3xl md:text-5xl font-bold text-[var(--brand)]">مرشدك المهني التفاعلي</h1>
+      <p class="mt-2 text-gray-600">اكتشف ميولك وفق نموذج هولاند + قياس المواهب، مع توصيات تخصصات دقيقة وتقرير يمكن تصديره وطباعته.</p>
+      <p class="mt-1 text-xs text-gray-500">تحت إشراف المرشد المهني: <b>د. عبدالغني النقيب</b></p>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="fade-in">
+      <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="order-2 md:order-1">
+            <label class="block text-sm font-semibold mb-1">اسم الطالب</label>
+            <input id="student-name" class="w-full px-4 py-2 border rounded-lg focus:ring-[var(--accent)] focus:border-[var(--accent)]" placeholder="ادخل اسمك" />
+            <label class="block text-sm font-semibold mt-4 mb-1">الصف الدراسي</label>
+            <input id="student-class" class="w-full px-4 py-2 border rounded-lg focus:ring-[var(--accent)] focus:border-[var(--accent)]" placeholder="مثال: ثاني ثانوي" />
+
+            <div class="mt-5 flex items-center gap-8 text-gray-500">
+              <div class="text-center"><div class="text-2xl font-bold text-[var(--brand)]" id="user-count">0</div><div class="text-xs">مستخدم شارك</div></div>
+              <div class="text-center"><div class="text-2xl font-bold text-[var(--brand)]" id="report-count">0</div><div class="text-xs">تقرير مُنجز</div></div>
+            </div>
+
+            <button id="start-btn" class="btn mt-6 w-full md:w-auto bg-[var(--brand)] text-white font-bold py-3 px-6 rounded-lg disabled:opacity-50" disabled>ابدأ الآن</button>
+            <p class="mt-3 text-xs text-gray-500">تحت إشراف المرشد المهني: <b>د. عبدالغني النقيب</b></p>
+          </div>
+          <div class="order-1 md:order-2">
+            <div class="rounded-xl border p-4 w-full bg-[var(--brand-soft)] text-[var(--brand)]">
+              <h3 class="font-bold mb-2">الرحلة بخطوتين</h3>
+              <ol class="list-decimal ms-6 text-sm space-y-1">
+                <li>استبيان هولاند (30 عبارة).</li>
+                <li>استبيان المواهب (21 عبارة).</li>
+              </ol>
+              <p class="mt-3 text-gray-700 text-sm">في النهاية: توصيات تخصصات + تصدير PDF أو طباعة.</p>
+              <p class="mt-3 text-xs text-gray-500">تحت إشراف المرشد المهني: <b>د. عبدالغني النقيب</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <div id="progress" class="hidden mt-6 mb-2">
+      <div class="flex items-center gap-3 text-sm">
+        <div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden">
+          <div id="bar" class="h-2 bg-[var(--brand)] w-0 transition-all"></div>
+        </div>
+        <div id="progress-label" class="text-gray-600">0%</div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <section id="step-1" class="hidden fade-in">
+      <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="w-10 h-10 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] grid place-content-center font-bold">1</div>
+          <div>
+            <h2 class="text-2xl font-bold">استبيان الميول (هولاند)</h2>
+            <p class="text-gray-500">اختر درجة استمتاعك بكل عبارة.</p>
+          </div>
+        </div>
+        <form id="holland-quiz-form" class="space-y-5"></form>
+        <div class="mt-6 text-center">
+          <button id="next-btn-1" class="btn bg-[var(--brand)] text-white font-bold py-3 px-6 rounded-lg disabled:bg-gray-300" disabled>التالي</button>
+        </div>
+        <p class="mt-4 text-xs text-gray-500 text-center">تحت إشراف المرشد المهني: <b>د. عبدالغني النقيب</b></p>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step-2" class="hidden fade-in">
+      <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="w-10 h-10 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] grid place-content-center font-bold">2</div>
+          <div>
+            <h2 class="text-2xl font-bold">استبيان المواهب</h2>
+            <p class="text-gray-500">حدد درجة استمتاعك بكل عبارة.</p>
+          </div>
+        </div>
+        <form id="talent-quiz-form" class="space-y-5"></form>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button id="prev-btn-2" class="btn bg-gray-200 text-gray-700 font-bold py-3 px-6 rounded-lg">رجوع</button>
+          <button id="report-btn" class="btn bg-[var(--accent)] text-[var(--brand)] font-bold py-3 px-6 rounded-lg disabled:bg-gray-300" disabled>أظهر تقريري</button>
+        </div>
+        <p class="mt-4 text-xs text-gray-500 text-center">تحت إشراف المرشد المهني: <b>د. عبدالغني النقيب</b></p>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="report-screen" class="hidden fade-in">
+      <div id="report-container" class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+        <div class="text-center mb-6 pb-6 border-b">
+          <img src="/mnt/data/شعار النبلاء.jpg" alt="شعار النبلاء" class="h-14 mx-auto mb-3"/>
+          <h2 class="text-3xl font-bold text-[var(--brand)]">التقرير المهني الشامل</h2>
+          <div id="report-student-info" class="mt-2"></div>
+        </div>
+        <div id="report-content" class="space-y-8"></div>
+
+        <div id="charts" class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="bg-white border rounded-xl p-4">
+            <h4 class="font-bold mb-2">درجات هولاند</h4>
+            <canvas id="hollandChart" height="180"></canvas>
+          </div>
+          <div class="bg-white border rounded-xl p-4">
+            <h4 class="font-bold mb-2">درجات المواهب</h4>
+            <canvas id="talentChart" height="180"></canvas>
+          </div>
+        </div>
+
+        <div id="site-actions" class="mt-8 pt-6 border-t flex flex-wrap justify-center gap-3">
+          <button id="restart-btn" class="btn flex items-center gap-2 bg-[var(--brand)] text-white font-bold py-3 px-5 rounded-lg">
+            <span class="kbd">R</span><span>إعادة المقياس</span>
+          </button>
+          <button id="export-pdf-btn" class="btn flex items-center gap-2 bg-[var(--accent)] text-[var(--brand)] font-bold py-3 px-5 rounded-lg">
+            <span class="kbd">PDF</span><span>تصدير التقرير</span>
+          </button>
+          <button id="print-btn" class="btn flex items-center gap-2 bg-white border font-bold py-3 px-5 rounded-lg">
+            <span class="kbd">Ctrl+P</span><span>طباعة</span>
+          </button>
+        </div>
+        <p class="text-center text-xs text-gray-500 mt-6">تحت إشراف المرشد المهني: <b>د. عبدالغني النقيب</b></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MAJOR MODAL -->
+  <div id="major-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg shadow-xl max-w-lg w-full p-6 relative">
+      <button id="modal-close-btn" class="absolute top-3 left-3 text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
+      <h3 id="modal-title" class="text-2xl font-bold mb-3 text-[var(--brand)]"></h3>
+      <div id="modal-content" class="text-gray-700 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <footer class="text-center py-8 text-sm text-gray-500">© 2025 شركة مدارس النبلاء الأهلية — بإشراف المرشد المهني: <b>د. عبدالغني النقيب</b></footer>
+
+  <script type="module">
+    // ===== البيانات (ميول/مواهب/تخصصات) =====
+    const data = {
+      logo:'/mnt/data/شعار النبلاء.jpg',
+      interests:{'واقعي':{title:'الواقعي (Realistic)',code:'R'},'بحثي':{title:'الباحث (Investigative)',code:'I'},'فني':{title:'الفنان (Artistic)',code:'A'},'اجتماعي':{title:'الاجتماعي (Social)',code:'S'},'مقدام':{title:'المقدام (Enterprising)',code:'E'},'تقليدي':{title:'التقليدي (Conventional)',code:'C'}},
+      hollandQuizQuestions:[
+        {text:'أستمتع بإصلاح الأجهزة أو الأدوات بنفسي في المنزل.',code:'واقعي'},{text:'أحب تنفيذ الأعمال التي تتطلب جهداً عمليًا مثل التركيب أو البناء أو الزراعة.',code:'واقعي'},{text:'أفضل العمل في أماكن مفتوحة أو ورش عمل أكثر من المكاتب.',code:'واقعي'},{text:'أشعر بالإنجاز عندما أرى نتيجة عملي المادي أمامي.',code:'واقعي'},{text:'أفضّل التعامل مع الأدوات والآلات على التعامل مع الأوراق والمستندات.',code:'واقعي'},
+        {text:'أستمتع بالبحث عن أسباب الظواهر وتحليلها منطقيًا.',code:'بحثي'},{text:'أحب قراءة المقالات أو المجلات العلمية.',code:'بحثي'},{text:'أجد متعة في إجراء التجارب أو الدراسات الصغيرة لاكتشاف النتائج.',code:'بحثي'},{text:'أفضل حل المشكلات الفكرية أو العلمية على المشكلات الاجتماعية.',code:'بحثي'},{text:'أشعر بالرضا عندما أتوصل إلى تفسير أو اكتشاف جديد.',code:'بحثي'},
+        {text:'أعبّر عن نفسي بالرسم أو الكتابة أو التصميم أو التصوير.',code:'فني'},{text:'أحب الأعمال التي تتيح لي حرية الإبداع دون قيود رسمية.',code:'فني'},{text:'أستمتع بابتكار أفكار أو أشكال جديدة في عملي أو دراستي.',code:'فني'},{text:'أنجذب إلى الجماليات في الصور والألوان والأصوات والتعبير الفني.',code:'فني'},{text:'أفضل بيئة العمل المرنة التي تشجّع الخيال أكثر من الالتزام بالتعليمات.',code:'فني'},
+        {text:'أشعر بالراحة عند مساعدة الآخرين أو دعمهم نفسيًا أو اجتماعيًا.',code:'اجتماعي'},{text:'أستمتع بالتدريس أو الشرح أو التدريب أو الإرشاد للآخرين.',code:'اجتماعي'},{text:'أجد سعادتي في المشاركة في الأنشطة التطوعية أو الإنسانية.',code:'اجتماعي'},{text:'أفضل العمل ضمن فريق يحقق هدفًا مشتركًا يخدم الناس.',code:'اجتماعي'},{text:'يسعدني أن أكون سببًا في تحسن حياة شخص آخر.',code:'اجتماعي'},
+        {text:'أستمتع بإقناع الآخرين بأفكاري أو عرضها بطريقة مؤثرة.',code:'مقدام'},{text:'أحبّ تنظيم المشاريع أو قيادة الفرق لتحقيق الأهداف.',code:'مقدام'},{text:'أشعر بالتحفيز في بيئات المنافسة والتحدي.',code:'مقدام'},{text:'أفضّل اتخاذ القرار أكثر من تنفيذ التعليمات.',code:'مقدام'},{text:'أرى نفسي ناجحًا في الأعمال التجارية أو التسويقية أو الإدارية.',code:'مقدام'},
+        {text:'أستمتع بترتيب الملفات وتنظيم البيانات بدقة.',code:'تقليدي'},{text:'أفضل تنفيذ التعليمات بوضوح على العمل غير المنظم.',code:'تقليدي'},{text:'أجد متعة في مراجعة الحسابات أو الجداول أو التقارير.',code:'تقليدي'},{text:'أحب الالتزام بالقوانين والإجراءات الرسمية في العمل.',code:'تقليدي'},{text:'أشعر بالراحة في بيئة عمل منظمة ومستقرة وواضحة.',code:'تقليدي'}
+      ],
+      talents:{'ذهنية':{title:'الموهبة الذهنية'},'لغوية':{title:'الموهبة اللغوية'},'بصرية':{title:'الموهبة البصرية المكانية'},'حركية':{title:'الموهبة الجسدية الحركية'},'اجتماعية':{title:'الموهبة الاجتماعية'},'طبيعية':{title:'الموهبة الطبيعية'},'موسيقية':{title:'الموهبة الموسيقية'}},
+      talentQuizQuestions:[
+        {text:'أستمتع بحل الألغاز والمسائل التي تحتاج إلى تفكير وتحليل.',code:'ذهنية'},{text:'عندما أرى شيئًا جديدًا، أسأل نفسي كيف يعمل ولماذا صُنع بهذه الطريقة.',code:'ذهنية'},{text:'أحب مشاهدة البرامج العلمية أو قراءة القصص عن الاكتشافات والاختراعات.',code:'ذهنية'},
+        {text:'أعبّر عن أفكاري بالكلمات بسهولة سواء في الحديث أو الكتابة.',code:'لغوية'},{text:'ألاحظ الأخطاء اللغوية في حديث الآخرين حتى دون قصد.',code:'لغوية'},{text:'أستمتع بقراءة الكتب والمقالات أكثر من مشاهدة الفيديوهات.',code:'لغوية'},
+        {text:'أتخيل الأشياء في ذهني بوضوح وكأنني أراها أمامي.',code:'بصرية'},{text:'أستمتع بالرسم، التصميم، أو ترتيب الأشياء بشكل جميل ومتناسق.',code:'بصرية'},{text:'أتعلم بسرعة عندما أرى الصور أو الرسوم التوضيحية.',code:'بصرية'},
+        {text:'أُتقن المهام التي تتطلب استخدام اليدين أو الحركة الدقيقة.',code:'حركية'},{text:'أعبّر عن مشاعري أحيانًا من خلال حركاتي أو وجهي دون كلام.',code:'حركية'},{text:'أتعلم بسرعة عندما أمارس الشيء بيدي لا بمجرد قراءته.',code:'حركية'},
+        {text:'أستطيع فهم مشاعر الآخرين بسهولة والتعامل معها بلطف.',code:'اجتماعية'},{text:'أستمتع بالعمل مع الآخرين أكثر من العمل وحدي.',code:'اجتماعية'},{text:'أساعد زملائي عندما يواجهون صعوبات أو مشكلات.',code:'اجتماعية'},
+        {text:'أحب مراقبة الحيوانات أو النباتات والتفكير في سلوكها.',code:'طبيعية'},{text:'أستمتع بالتواجد في الطبيعة والاهتمام بالبيئة من حولي.',code:'طبيعية'},{text:'أتعرف بسهولة على أنواع الحيوانات أو النباتات المختلفة.',code:'طبيعية'},
+        {text:'أميز الإيقاع أو اللحن الصحيح عندما أسمع أغنية أو نشيدًا.',code:'موسيقية'},{text:'أستمتع بسماع الأصوات الطبيعية مثل المطر أو زقزقة العصافير.',code:'موسيقية'},{text:'أجد نفسي أحيانًا أنقر بإيقاع معين أو أُدندن لحنًا خاصًا بي.',code:'موسيقية'}
+      ],
+      majorCombinations:{
+        'IR':['هندسة مدنية','هندسة ميكانيكية','هندسة كهربائية','هندسة البترول','هندسة كيميائية','هندسة مساحة','هندسة الاتصالات','هندسة الميكاترونيكس','هندسة نووية','هندسة أجهزة طبية','هندسة طيران وفضاء','الهندسة الإلكترونية','الهندسة المعمارية','هندسة بيئية','هندسة زراعية','هندسة الحاسب الآلي','الكيمياء','الكيمياء الحيوية','علم الأحياء','طب الأسنان','الطب البشري','علوم المختبرات الطبية','علم الأحياء الدقيقة','الفيزياء الطبية','علم الأرض','فيزياء الأرض','علوم البحار','علم النبات','علم الحيوان','انتاج حيواني','انتاج نبات','الجغرافيا','علوم البيئة','الطب البيطري'],
+        'AR':['عمارة','ديكور (تصميم داخلي)','تصميم أزياء','تربية فنية','فنون جميلة','الفنون الإسلامية','تصميم المنتجات','عمارة البيئة','إدارة موارد التراث','دبلوم التصميم وإنتاج الملابس','دبلوم فنون التصميم','دبلوم الطباعة والتغليف','دبلوم التجميل النسائي','دبلوم فن الطهي'],
+        'ES':['إدارة الأعمال','إدارة الموارد البشرية','إدارة السكن والمؤسسات','الإدارة الرياضية والترويحية','إدارة الخدمات الصحية','التسويق','الاعلام','الفندقة والسياحة','علم الاجتماع','الخدمة الاجتماعية','القانون','العلوم الأمنية','دبلوم إدارة الخدمات الصحية','دبلوم التسويق','دبلوم إدارة الموارد البشرية'],
+        'CI':['إدارة الأعمال','الاقتصاد','المحاسبة','المالية','الإحصاء','هندسة المساحة','علوم الأرض','فيزياء الأرض','الجغرافيا','الشريعة','القانون','المختبرات الطبية','علم الوبائيات','الصيدلة','مكتبات ومعلومات','الرياضيات','بحوث العمليات','علوم الحاسب الآلي','هندسة برمجيات','الذكاء الاصطناعي','شبكات','تقنية المعلومات','نظم معلومات','نظم المعلومات الإدارية','أمن المعلومات','الطيران المدني','علوم البيئة','أرصاد جوية'],
+        'CS_note':'لا يوجد تقاطع مباشر بين الاجتماعي والتقليدي — قارن القائمتين واختر الأقرب.'
+      },
+      majorsFallbackBySingle:{'R':['هندسة صناعية','تقنية ميكانيكية','سلامة مهنية','بيئة'],'I':['فيزياء','كيمياء','أحياء','علوم حاسب'],'A':['تصميم','إنتاج مرئي','عمارة','تربية فنية'],'S':['تمريض','علم نفس','خدمة اجتماعية','تعليم'],'E':['إدارة','تسويق','تمويل','ريادة أعمال'],'C':['محاسبة','إحصاء','إدارة معلومات','نظم معلومات']}
+    };
+
+    // ===== الحالة والعناصر =====
+    const state = { studentName:'', studentClass:'', answeredH:0, answeredT:0, hollandScores:null, talentScores:null };
+    const screens = { start:document.getElementById('start-screen'), step1:document.getElementById('step-1'), step2:document.getElementById('step-2'), report:document.getElementById('report-screen') };
+    const el = {
+      startBtn:document.getElementById('start-btn'), next1:document.getElementById('next-btn-1'), prev2:document.getElementById('prev-btn-2'), reportBtn:document.getElementById('report-btn'),
+      name:document.getElementById('student-name'), klass:document.getElementById('student-class'),
+      hollandForm:document.getElementById('holland-quiz-form'), talentForm:document.getElementById('talent-quiz-form'),
+      reportContent:document.getElementById('report-content'), reportInfo:document.getElementById('report-student-info'),
+      restart:document.getElementById('restart-btn'), exportPdf:document.getElementById('export-pdf-btn'), printBtn:document.getElementById('print-btn'),
+      progressWrap:document.getElementById('progress'), progressBar:document.getElementById('bar'), progressLabel:document.getElementById('progress-label'),
+      userCount:document.getElementById('user-count'), reportCount:document.getElementById('report-count'),
+      modal:document.getElementById('major-modal'), modalTitle:document.getElementById('modal-title'), modalContent:document.getElementById('modal-content'), modalClose:document.getElementById('modal-close-btn')
+    };
+
+    // ===== أدوات واجهة =====
+    function navigateTo(key){ Object.values(screens).forEach(s=>s.classList.add('hidden')); screens[key].classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}) }
+    function setProgress(p){ el.progressWrap.classList.remove('hidden'); el.progressBar.style.width=p+'%'; el.progressLabel.textContent=p+'%'; }
+    function saveDraft(){ localStorage.setItem('career-draft', JSON.stringify({name:el.name.value, klass:el.klass.value})) }
+    function loadDraft(){ try{ const d=JSON.parse(localStorage.getItem('career-draft')||'{}'); if(d.name) el.name.value=d.name; if(d.klass) el.klass.value=d.klass; }catch{} }
+
+    // ===== أسئلة =====
+    function mkQuestion(q,i,prefix){
+      const id=`${prefix}-${i}`; const w=document.createElement('div'); w.className='border-t pt-4';
+      w.innerHTML=`<p class="font-semibold">${i+1}. ${q.text}</p>
+      <div class='flex flex-wrap gap-2 quiz-option'>
+        <input id='${id}-2' name='${id}' type='radio' value='2' class='hidden'>
+        <label for='${id}-2' class='cursor-pointer border-2 rounded-full px-4 py-1.5 text-sm'>أستمتع بذلك</label>
+        <input id='${id}-1' name='${id}' type='radio' value='1' class='hidden'>
+        <label for='${id}-1' class='cursor-pointer border-2 rounded-full px-4 py-1.5 text-sm'>إلى حد ما</label>
+        <input id='${id}-0' name='${id}' type='radio' value='0' class='hidden'>
+        <label for='${id}-0' class='cursor-pointer border-2 rounded-full px-4 py-1.5 text-sm'>لا أستمتع</label>
+      </div>`; return w;
+    }
+
+    function updateButtons(){
+      const hChecked=el.hollandForm.querySelectorAll('input[type=radio]:checked').length;
+      const tChecked=el.talentForm.querySelectorAll('input[type=radio]:checked').length;
+      state.answeredH=hChecked; state.answeredT=tChecked;
+      el.next1.disabled = hChecked < data.hollandQuizQuestions.length;
+      el.reportBtn.disabled = tChecked < data.talentQuizQuestions.length;
+      const total=data.hollandQuizQuestions.length+data.talentQuizQuestions.length; const done=hChecked+tChecked; setProgress(Math.round(done/total*100));
+    }
+
+    function renderForms(){
+      data.hollandQuizQuestions.forEach((q,i)=>{ el.hollandForm.appendChild(mkQuestion(q,i,'h')) });
+      data.talentQuizQuestions.forEach((q,i)=>{ el.talentForm.appendChild(mkQuestion(q,i,'t')) });
+      el.hollandForm.addEventListener('change',updateButtons); el.talentForm.addEventListener('change',updateButtons);
+    }
+
+    // ===== حساب الدرجات =====
+    function calcScores(form,questions){ const map={}; questions.forEach(q=>map[q.code]=0);
+      const chosen=form.querySelectorAll('input[type=radio]:checked'); chosen.forEach((inp,idx)=>{ const c=questions[idx]?.code; if(c!=null) map[c]+=parseInt(inp.value) });
+      const entries=Object.entries(map); entries.sort((a,b)=>b[1]-a[1]); return {map:Object.fromEntries(entries), top:entries.slice(0,2).map(e=>e[0])}; }
+
+    // ===== توصيات =====
+    function buildMajors(h1,h2){ const pair=[data.interests[h1].code,data.interests[h2].code].sort().join('');
+      let list=data.majorCombinations[pair]; let note=data.majorCombinations[pair+"_note"]||null;
+      if(!list){ list=[...new Set([...(data.majorsFallbackBySingle[data.interests[h1].code]||[]),...(data.majorsFallbackBySingle[data.interests[h2].code]||[])])]; }
+      return {pair,list:list||[],note}; }
+
+    // ===== رسوم بيانية =====
+    let hc,tc; function drawCharts(){ const hCtx=document.getElementById('hollandChart'); const tCtx=document.getElementById('talentChart'); if(hc)hc.destroy(); if(tc)tc.destroy();
+      const labelsH=Object.keys(data.interests); const valsH=labelsH.map(k=> (state.hollandScores.map[k]||0));
+      hc=new Chart(hCtx,{type:'radar',data:{labels:labelsH,datasets:[{label:'هولاند',data:valsH}]},options:{plugins:{legend:{display:false}},scales:{r:{beginAtZero:true}}}});
+      const labelsT=Object.keys(data.talents); const valsT=labelsT.map(k=> (state.talentScores.map[k]||0));
+      tc=new Chart(tCtx,{type:'radar',data:{labels:labelsT,datasets:[{label:'مواهب',data:valsT}]},options:{plugins:{legend:{display:false}},scales:{r:{beginAtZero:true}}}}); }
+
+    // ===== تقرير =====
+    function renderReport(){
+      el.reportContent.innerHTML='';
+      el.reportInfo.innerHTML=`<h3 class='text-2xl font-bold'>${state.studentName||'غير محدد'}</h3><p class='text-gray-500'>${state.studentClass||'غير محدد'}</p>`;
+      const [h1,h2]=state.hollandScores.top; const [t1,t2]=state.talentScores.top; const pairInfo=buildMajors(h1,h2);
+      el.reportContent.insertAdjacentHTML('beforeend',`
+        <section class='space-y-2'>
+          <h3 class='text-xl font-bold text-[var(--brand)]'>شخصيتك المهنية</h3>
+          <p dir='ltr' class='font-mono bg-[var(--brand-soft)] text-[var(--brand)] inline-block px-3 py-1 rounded'>Holland: <b>${[data.interests[h1].code,data.interests[h2].code].sort().join('')}</b></p>
+          <p class='text-gray-700'>ميولك الأعلى: <b>${data.interests[h1].title}</b> + <b>${data.interests[h2].title}</b></p>
+        </section>`);
+      el.reportContent.insertAdjacentHTML('beforeend',`
+        <section class='space-y-2'>
+          <h3 class='text-xl font-bold text-[var(--brand)]'>أبرز المواهب</h3>
+          <div class='flex flex-wrap gap-2'>${[t1,t2].map(k=>`<span class='bg-amber-100 text-amber-800 font-semibold px-3 py-1 rounded-full'>${data.talents[k].title}</span>`).join('')}</div>
+        </section>`);
+      const majorsBadges=(pairInfo.list.length?pairInfo.list:["— لا توجد توصيات كافية —"]).map(m=>`<button class='major border rounded-full px-3 py-1 bg-white hover:bg-gray-50' data-major="${m}">${m}</button>`).join('');
+      el.reportContent.insertAdjacentHTML('beforeend',`
+        <section class='space-y-2'>
+          <h3 class='text-xl font-bold text-[var(--brand)]'>التخصصات الجامعية المقترحة</h3>
+          ${pairInfo.note?`<div class='p-3 bg-yellow-50 border-r-4 border-yellow-400 text-sm text-yellow-800'>${pairInfo.note}</div>`:''}
+          <div class='flex flex-wrap gap-2'>${majorsBadges}</div>
+          <p class='text-xs text-gray-500'>اضغط أي تخصص لعرض معلومات مختصرة.</p>
+        </section>`);
+      el.reportContent.insertAdjacentHTML('beforeend',`
+        <section class='p-4 bg-yellow-50 border-r-4 border-yellow-400'>
+          <h4 class='font-bold text-yellow-800'>ملاحظة هامة</h4>
+          <p class='text-yellow-700'>التقرير إرشادي أولي. يعتمد اختيار التخصص على قدراتك وفرصك وسوق العمل.</p>
+        </section>`);
+      el.reportContent.querySelectorAll('button.major').forEach(b=>b.addEventListener('click',()=>showMajor(b.dataset.major)));
+      drawCharts(); navigateTo('report');
+    }
+
+    // ===== نافذة معلومات التخصص =====
+    const majorHints={
+      'هندسة ميكانيكية':{path:'تصنيع/طاقة/تصميم ميكانيكي',skills:['رياضيات','فيزياء','CAD','حل مشكلات'],roles:['مهندس تصميم','مهندس صيانة','مهندس جودة']},
+      'إدارة الأعمال':{path:'إدارة/تشغيل/ريادة',skills:['تواصل','تحليل','قيادة','تسويق'],roles:['مدير عمليات','مسؤول تسويق','محلل أعمال']},
+      'عمارة':{path:'تصميم عمراني/بيئي',skills:['رسم','تصور مكاني','BIM'],roles:['معماري','مصمم داخلي']}
+    };
+    function showMajor(name){ const m=majorHints[name]; document.getElementById('modal-title').textContent=name; document.getElementById('modal-content').innerHTML = m?`
+        <div class='space-y-2'>
+          <p class='text-gray-700'><b>المسارات:</b> ${m.path}</p>
+          <p><b>مهارات مطلوبة:</b> ${m.skills.map(s=>`<span class='inline-block bg-gray-100 border rounded px-2 py-0.5 ms-1'>${s}</span>`).join('')}</p>
+          <p><b>أدوار محتملة:</b> ${m.roles.join('، ')}</p>
+        </div>`:`<p>وصف عام للتخصص <b>${name}</b>: اطلع على متطلبات الجامعة وطوّر مهاراتك الأساسية.</p>`;
+      document.getElementById('major-modal').classList.remove('hidden'); document.getElementById('major-modal').classList.add('flex'); }
+
+    // ===== PDF =====
+    function getPdfHtml(){
+      const wrap=document.createElement('div');
+      wrap.innerHTML=`<div style="font-family:'Cairo',sans-serif;direction:rtl;text-align:right;padding:20px;color:#333;">
+        <div style='text-align:center;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #EEE;'>
+          <img src='${data.logo}' style='height:60px' />
+          <h1 style='font-size:26px;color:#8C2D3E'>التقرير المهني الشامل — شركة مدارس النبلاء الأهلية</h1>
+          <div style='color:#777;font-size:12px;margin-top:4px'>تحت إشراف المرشد المهني: د. عبدالغني النقيب</div>
+        </div>
+        <div style='text-align:center;margin-bottom:16px;border-bottom:1px solid #EEE;padding-bottom:12px'>
+          <h2 style='font-size:20px'>${state.studentName||'غير محدد'}</h2>
+          <p style='color:#666'>${state.studentClass||'غير محدد'}</p>
+        </div>
+        ${el.reportContent.innerHTML}
+        <div style='text-align:center;margin-top:24px;color:#777;font-size:12px'>© شركة مدارس النبلاء الأهلية — تحت إشراف المرشد المهني: د. عبدالغني النقيب</div>
+      </div>`; return wrap.innerHTML;
+    }
+    function exportPDF(){ const filename = `تقرير-${(state.studentName||'الطالب').trim().split(' ').join('-')}.pdf`; const options={margin:0.5,filename:filename,image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true,logging:false,scrollY:-window.scrollY},jsPDF:{unit:'in',format:'a4',orientation:'portrait'}}; html2pdf().from(getPdfHtml()).set(options).save(); }
+
+    // ===== تهيئة =====
+    function init(){
+      loadDraft();
+      renderForms();
+      // تفعيل زر ابدأ الآن بمجرد إدخال اسم صحيح
+      const checkStart=()=>{ const ok=(el.name.value||'').trim().length>=2; el.startBtn.disabled=!ok; saveDraft(); };
+      el.name.addEventListener('input',checkStart); el.klass.addEventListener('input',saveDraft); checkStart();
+
+      el.startBtn.addEventListener('click',()=>{ state.studentName=el.name.value.trim(); state.studentClass=el.klass.value.trim(); const us=parseInt(localStorage.getItem('usersStarted')||'0')+1; localStorage.setItem('usersStarted',us); el.userCount.textContent=us; navigateTo('step1'); });
+      el.next1.addEventListener('click',()=>navigateTo('step2'));
+      el.prev2.addEventListener('click',()=>navigateTo('step1'));
+      el.reportBtn.addEventListener('click',()=>{ state.hollandScores=calcScores(el.hollandForm,data.hollandQuizQuestions); state.talentScores=calcScores(el.talentForm,data.talentQuizQuestions); renderReport(); const rc=parseInt(localStorage.getItem('reportsCompleted')||'0')+1; localStorage.setItem('reportsCompleted',rc); el.reportCount.textContent=rc; });
+      el.restart.addEventListener('click',()=>location.reload());
+      el.exportPdf.addEventListener('click',exportPDF);
+      el.printBtn.addEventListener('click',()=>window.print());
+      document.getElementById('modal-close-btn').addEventListener('click',()=>document.getElementById('major-modal').classList.add('hidden'));
+      document.getElementById('major-modal').addEventListener('click',e=>{ if(e.target===document.getElementById('major-modal')) document.getElementById('major-modal').classList.add('hidden') });
+      el.userCount.textContent=localStorage.getItem('usersStarted')||'0'; el.reportCount.textContent=localStorage.getItem('reportsCompleted')||'0';
+      setProgress(0);
+    }
+
+    init();
+    document.addEventListener('change',updateButtons);
+  </script>
+</body>
+</html>
